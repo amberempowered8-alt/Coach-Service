@@ -11,7 +11,7 @@ const CONFIG = {
     heroSubtext: "We help busy people get unstuck and move forward with clarity. No fluff, just a plan that works.",
 
     // CLIENT ACTION REQUIRED: replace with your real Calendly / Cal.com link
-    bookingLink: "#booking",
+    bookingLink: "https://airtable.com/appdIWVkRiOJcfP3x/pagd0nVelbNbaYOH5/form",
 
     availability: [
         { day: "Mon", time: "10:00 AM", status: "Open" },
@@ -149,6 +149,12 @@ function init() {
     renderServices();
     renderTestimonials();
     initScrollReveal();
+    // Every "Book" button opens the booking link in a new tab
+    document.querySelectorAll('a.btn[href="#booking"]').forEach(function (a) {
+        a.href = CONFIG.bookingLink;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+    });
 }
 
 if (document.readyState === 'loading') {
